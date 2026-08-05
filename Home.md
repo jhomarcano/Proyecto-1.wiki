@@ -1,2 +1,2 @@
 Aca el primer diagrama de clases de la aplicación de gestión de drones
-<img width="1116" height="208" alt="Diagrama sin título" src="https://github.com/user-attachments/assets/2c974f67-32bf-4aec-80c8-654a2699b886" />
+<img width="831" height="624" alt="Diagrama sin título (1)" src="https://github.com/user-attachments/assets/be804d53-c79b-4966-b225-17bf703822cf" />
