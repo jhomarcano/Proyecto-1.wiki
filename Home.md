@@ -6,8 +6,19 @@ Aca el primer diagrama de clases de la aplicación de gestión de drones
 
 <img width="831" height="624" alt="Diagrama sin título (1)" src="https://github.com/user-attachments/assets/26507efe-3731-48a2-9fc8-4c58a64a3a7b" />
 
-## Segundo diagrama
+## diagramas actualizados
 
-Segundo diagrama de la aplicacion de gestion de drones con dron como clase abstracta 
+Segundo diagrama de clases de la aplicacion de gestion de drones con dron como clase abstracta y sus dos clases que se crean apartir de estas
 
 <img width="989" height="856" alt="Diagrama sin título drawio" src="https://github.com/user-attachments/assets/1de0d718-4b76-476b-99c9-c26873b6fc8f" />
+
+
+Se implementó el patrón Factory Method. DroneFactory define el contrato crearDrone(); cada factoría concreta (AgriculturaFactory, VigilanciaFactory)
+
+<img width="1144" height="776" alt="4b9d7e51-89ee-4811-a2a9-3b392af7af73" src="https://github.com/user-attachments/assets/8001c3b4-a764-48e7-bea6-eae722a800c9" />
+
+ConexionBD implementa el patrón Singleton con double-checked locking: su constructor es privado, así que ninguna otra clase puede crear instancias con new. La única forma de obtenerla es getInstancia(), un método estático que crea la instancia la primera vez que se llama y reutiliza esa misma instancia en todas las llamadas posteriores.
+
+
+<img width="667" height="564" alt="Diagrama sin título drawio" src="https://github.com/user-attachments/assets/2d15e120-f60c-4c1c-a7f2-5a4e95c15e27" />
+
