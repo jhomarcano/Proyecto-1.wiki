@@ -17,7 +17,7 @@ Se implementó el patrón Factory Method. DroneFactory define el contrato crearD
 
 <img width="1144" height="776" alt="4b9d7e51-89ee-4811-a2a9-3b392af7af73" src="https://github.com/user-attachments/assets/8001c3b4-a764-48e7-bea6-eae722a800c9" />
 
-ConexionBD implementa el patrón Singleton con double-checked locking: su constructor es privado, así que ninguna otra clase puede crear instancias con new. La única forma de obtenerla es getInstancia(), un método estático que crea la instancia la primera vez que se llama y reutiliza esa misma instancia en todas las llamadas posteriores.
+ConexionBD implementa el patrón Singleton: su constructor es privado, así que ninguna otra clase puede crear instancias con new. La única forma de obtenerla es getInstancia(), un método estático que crea la instancia la primera vez que se llama y reutiliza esa misma instancia en todas las llamadas posteriores.
 
 
 <img width="667" height="564" alt="Diagrama sin título drawio" src="https://github.com/user-attachments/assets/2d15e120-f60c-4c1c-a7f2-5a4e95c15e27" />
