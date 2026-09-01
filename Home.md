@@ -22,3 +22,12 @@ ConexionBD implementa el patrón Singleton: su constructor es privado, así que 
 
 <img width="667" height="564" alt="Diagrama sin título drawio" src="https://github.com/user-attachments/assets/2d15e120-f60c-4c1c-a7f2-5a4e95c15e27" />
 
+
+## Corrección diagrama y nuevas implementaciones
+
+se corrige los diagramas para presentarlos en una única imagen, dividida por paquetes. además, se implementan los patrones de diseño de builder para la clase vigilancia.
+también se implemento el patrón prototipe para ambas clases, la agricultura y vigilancia, ya que esta lo que hace es implementarse en la clase dron directamente para que estas dos por herencia ya tengan esta capacidad.
+
+
+<img width="2938" height="1041" alt="Diagrama sin título drawio (1)" src="https://github.com/user-attachments/assets/16eba12e-0b74-4b15-9697-0814f46d4e51" />
+
