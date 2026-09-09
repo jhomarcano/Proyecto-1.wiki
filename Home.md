@@ -34,3 +34,33 @@ también se implemento el patrón prototipe para ambas clases, la agricultura y 
 ### nuevas implementaciones 
 
 <img width="2968" height="1864" alt="Diagrama sin título (1) drawio" src="https://github.com/user-attachments/assets/f6bbb104-eb8c-4f37-905d-30647ce05114" />
+
+# querrys PostrgreSQL
+
+```
+DROP TABLE IF EXISTS dron_sensor CASCADE;
+
+CREATE TABLE dron_mision (
+    id_dron   INTEGER NOT NULL REFERENCES dron(id)   ON DELETE CASCADE,
+    id_mision INTEGER NOT NULL REFERENCES mision(id) ON DELETE CASCADE,
+    PRIMARY KEY (id_dron, id_mision)
+);
+
+INSERT INTO piloto (nombre, experiencia, telefono) VALUES
+    ('Carlos Ramirez', 5, '3001234567'),
+    ('Laura Gomez',    3, '3009876543'),
+    ('Andres Torres',  8, '3012345678');
+
+INSERT INTO sensor (tipo, fabricante) VALUES
+    ('Termico',        'FLIR'),
+    ('Multiespectral', 'MicaSense'),
+    ('LiDAR',          'Velodyne');
+
+
+ALTER TABLE dron
+    ADD COLUMN id_piloto INTEGER REFERENCES piloto(id);
+
+
+ALTER TABLE sensor
+    ADD COLUMN id_dron INTEGER REFERENCES dron(id) ON DELETE CASCADE;
+```
