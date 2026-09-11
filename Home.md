@@ -35,6 +35,16 @@ también se implemento el patrón prototipe para ambas clases, la agricultura y 
 
 <img width="2968" height="1864" alt="Diagrama sin título (1) drawio" src="https://github.com/user-attachments/assets/f6bbb104-eb8c-4f37-905d-30647ce05114" />
 
+
+
+## Diagrama con Bridge y Decorator
+
+Se añade al diagrama los patrones de bridge y Decortor 
+
+<img width="3348" height="2101" alt="bateria drawio" src="https://github.com/user-attachments/assets/62d9935a-7397-4bf0-8002-902a7b2c25b1" />
+
+
+
 # querrys PostrgreSQL
 
 ```
