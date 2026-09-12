@@ -47,29 +47,84 @@ Se añade al diagrama los patrones de bridge y Decortor
 # querrys PostrgreSQL
 
 ```
-DROP TABLE IF EXISTS dron_sensor CASCADE;
 
-CREATE TABLE dron_mision (
-    id_dron   INTEGER NOT NULL REFERENCES dron(id)   ON DELETE CASCADE,
-    id_mision INTEGER NOT NULL REFERENCES mision(id) ON DELETE CASCADE,
-    PRIMARY KEY (id_dron, id_mision)
+-- ---------- Tabla: piloto ----------
+CREATE TABLE piloto (
+    id          SERIAL NOT NULL,
+    nombre      VARCHAR(100),
+    experiencia INTEGER,
+    telefono    VARCHAR(20),
+
+    CONSTRAINT piloto_pkey PRIMARY KEY (id),
+    CONSTRAINT piloto_experiencia_check CHECK (experiencia >= 0)
 );
 
-INSERT INTO piloto (nombre, experiencia, telefono) VALUES
-    ('Carlos Ramirez', 5, '3001234567'),
-    ('Laura Gomez',    3, '3009876543'),
-    ('Andres Torres',  8, '3012345678');
+-- ---------- Tabla: dron ----------
+CREATE TABLE dron (
+    id          SERIAL NOT NULL,
+    serial      VARCHAR(50),
+    fabricante  VARCHAR(100),
+    peso        NUMERIC(6,2),
+    piloto_id   INTEGER,
+    modelo      VARCHAR(100),
+    tipo        VARCHAR(20),
+    id_piloto   INTEGER,
 
-INSERT INTO sensor (tipo, fabricante) VALUES
-    ('Termico',        'FLIR'),
-    ('Multiespectral', 'MicaSense'),
-    ('LiDAR',          'Velodyne');
+    CONSTRAINT dron_pkey PRIMARY KEY (id),
+    CONSTRAINT dron_serial_key UNIQUE (serial),
+    CONSTRAINT chk_tipo CHECK (tipo IN ('AGRICULTURA', 'VIGILANCIA')),
+    CONSTRAINT dron_peso_check CHECK (peso > 0),
+    CONSTRAINT dron_piloto_id_fkey FOREIGN KEY (piloto_id) REFERENCES piloto(id) ON DELETE SET NULL,
+    CONSTRAINT dron_id_piloto_fkey FOREIGN KEY (id_piloto) REFERENCES piloto(id) ON DELETE SET NULL
+);
 
+-- ---------- Tabla: dron_agricultura ----------
+CREATE TABLE dron_agricultura (
+    id_dron          INTEGER NOT NULL,
+    capacidad_tanque DOUBLE PRECISION,
 
-ALTER TABLE dron
-    ADD COLUMN id_piloto INTEGER REFERENCES piloto(id);
+    CONSTRAINT dron_agricultura_pkey PRIMARY KEY (id_dron),
+    CONSTRAINT dron_agricultura_id_dron_fkey FOREIGN KEY (id_dron) REFERENCES dron(id) ON DELETE CASCADE,
+    CONSTRAINT dron_agricultura_capacidad_tanque_check CHECK (capacidad_tanque > 0)
+);
 
+-- ---------- Tabla: dron_vigilancia ----------
+CREATE TABLE dron_vigilancia (
+    id_dron           INTEGER NOT NULL,
+    deteccion_termica BOOLEAN,
 
-ALTER TABLE sensor
-    ADD COLUMN id_dron INTEGER REFERENCES dron(id) ON DELETE CASCADE;
+    CONSTRAINT dron_vigilancia_pkey PRIMARY KEY (id_dron),
+    CONSTRAINT dron_vigilancia_id_dron_fkey FOREIGN KEY (id_dron) REFERENCES dron(id) ON DELETE CASCADE
+);
+
+-- ---------- Tabla: mision ----------
+CREATE TABLE mision (
+    id        SERIAL NOT NULL,
+    nombre    VARCHAR(100),
+    ubicacion VARCHAR(150),
+    fecha     VARCHAR(20),
+
+    CONSTRAINT mision_pkey PRIMARY KEY (id)
+);
+
+-- ---------- Tabla intermedia: dron_mision ----------
+CREATE TABLE dron_mision (
+    id_dron   INTEGER NOT NULL,
+    id_mision INTEGER NOT NULL,
+
+    CONSTRAINT dron_mision_pkey PRIMARY KEY (id_dron, id_mision),
+    CONSTRAINT dron_mision_id_dron_fkey FOREIGN KEY (id_dron) REFERENCES dron(id) ON DELETE CASCADE,
+    CONSTRAINT dron_mision_id_mision_fkey FOREIGN KEY (id_mision) REFERENCES mision(id) ON DELETE CASCADE
+);
+
+-- ---------- Tabla: sensor ----------
+CREATE TABLE sensor (
+    id         SERIAL NOT NULL,
+    tipo       VARCHAR(100),
+    fabricante VARCHAR(100),
+    id_dron    INTEGER,
+
+    CONSTRAINT sensor_pkey PRIMARY KEY (id),
+    CONSTRAINT sensor_id_dron_fkey FOREIGN KEY (id_dron) REFERENCES dron(id) ON DELETE SET NULL
+);
 ```
