@@ -40,8 +40,8 @@ también se implemento el patrón prototipe para ambas clases, la agricultura y 
 ## Diagrama con Bridge y Decorator
 
 Se añade al diagrama los patrones de bridge y Decortor 
+<img width="3347" height="2102" alt="DiagramaUMLBridge_Wrapper drawio" src="https://github.com/user-attachments/assets/4296b742-8f82-4cf5-89bf-8f8bcda5c575" />
 
-<img width="3348" height="2101" alt="bateria" src="https://github.com/user-attachments/assets/1b9f7352-7f79-447b-bfef-c83131b5c5f2" />
 
 
 # querrys PostrgreSQL
