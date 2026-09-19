@@ -45,7 +45,7 @@ Se añade al diagrama los patrones de bridge y Decortor
 <img width="3347" height="2102" alt="DiagramaUMLBridge_Wrapper drawio" src="https://github.com/user-attachments/assets/4296b742-8f82-4cf5-89bf-8f8bcda5c575" />
 
 
-##Diagrama con Adapter y Composite
+## Diagrama con Adapter y Composite
 
 <img width="3222" height="1932" alt="nuevoAdapter1 drawio" src="https://github.com/user-attachments/assets/916ca693-c433-4701-bbcb-306e48f9768e" />
 
