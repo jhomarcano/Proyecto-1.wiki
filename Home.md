@@ -1,7 +1,3 @@
-
-
-
-
 # Diagramas
 
 ## Primer diagrama
@@ -54,7 +50,6 @@ Se añade al diagrama los patrones de bridge y Decortor
 ## Diagrama con Facade y Proxy
 
 <img width="3545" height="2312" alt="facade_proxy drawio" src="https://github.com/user-attachments/assets/0431d2dc-ae2b-4b46-b81d-117ba942e963" />
-[facade_proxy.drawio](https://github.com/user-attachments/files/32612372/facade_proxy.drawio)
 
 # querrys PostrgreSQL
 
