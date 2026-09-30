@@ -1,5 +1,6 @@
 # Diagramas
 
+
 ## Primer diagrama
 
 Aca el primer diagrama de clases de la aplicación de gestión de drones
@@ -48,10 +49,9 @@ Se añade al diagrama los patrones de bridge y Decortor
 <img width="3222" height="1932" alt="nuevoAdapter1 drawio" src="https://github.com/user-attachments/assets/916ca693-c433-4701-bbcb-306e48f9768e" />
 
 ## Diagrama con Facade y Proxy
+<img width="3545" height="2312" alt="facade_proxy1 drawio" src="https://github.com/user-attachments/assets/43423f3c-a3e5-47c5-b4c2-3f3fab31127f" />
 
-<img width="3545" height="2312" alt="facade_proxy drawio" src="https://github.com/user-attachments/assets/0431d2dc-ae2b-4b46-b81d-117ba942e963" />
-
-# querrys PostrgreSQL
+# queries PostgreSQL
 
 ```
 
