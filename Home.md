@@ -1,4 +1,5 @@
 # Diagramas
+<img width="3545" height="2312" alt="facade_proxy2 drawio" src="https://github.com/user-attachments/assets/568da54d-3942-4a2b-9d30-e64dc66b5abf" />
 
 
 ## Primer diagrama
